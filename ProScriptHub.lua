@@ -1,5 +1,5 @@
 -- ==============================================================================
--- Project: เรื่องโปร Hub | ProScript - Key Gate (River Hunter) [UI V3 Clean]
+-- Project: เรื่องโปร Hub | ProScript - Universal Key Gate (Multi-Map)
 -- Platform: PC & Mobile (Universal Executor Support)
 -- ==============================================================================
 
@@ -17,15 +17,24 @@ local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 local Camera = Workspace.CurrentCamera
 
 -- ==============================================================================
+-- รายชื่อแมพที่รองรับ: [เลข PlaceId] = "Script ID จากหน้าเว็บ"
+-- (อนาคตทำแมพใหม่เพิ่ม แค่เพิ่มบรรทัดใหม่ในตารางนี้ได้เลย)
+-- ==============================================================================
+local SUPPORTED_GAMES = {
+    [92700843475315] = "ROlbXOSgY9XKlkZ0qQ6V", -- River Hunter
+    -- [ใส่เลข_PlaceId_แมพใหม่] = "ใส่_Script_ID_จากเว็บ",
+}
+
+-- ==============================================================================
 -- CONSTANTS & CONFIGURATION
 -- ==============================================================================
 local BASE_URL = "https://proscripthub.vercel.app"
 local LOADER_URL = "https://proscripthub.vercel.app/api/loader"
 local GET_KEY_URL = "https://proscripthub.vercel.app/scripts.html"
-local DISCORD_URL = "https://discord.gg/gZpkSgmR8"
-local SCRIPT_ID = "ROlbXOSgY9XKlkZ0qQ6V"
+local DISCORD_URL = "https://discord.gg/vUx3GPDEQ6"
 
-local SAVE_KEY_FILE = "ProScript_RiverHunter_Key.txt"
+local CURRENT_SCRIPT_ID = SUPPORTED_GAMES[game.PlaceId]
+local SAVE_KEY_FILE = CURRENT_SCRIPT_ID and ("ProScript_Key_" .. CURRENT_SCRIPT_ID .. ".txt") or "ProScript_Key_Temp.txt"
 local SAVE_HWID_FILE = "ProScript_Device_HWID.txt"
 
 -- ==============================================================================
@@ -50,7 +59,6 @@ local _request = (type(request) == "function" and request)
     or (type(fluxus) == "table" and type(fluxus.request) == "function" and fluxus.request)
     or nil
 
--- สร้าง HWID ที่เสถียรและไม่เปลี่ยนเมื่อปิด-เปิดใหม่
 local function GetStableHWID()
     if type(isfile) == "function" and type(readfile) == "function" then
         local ok, saved = pcall(function()
@@ -96,7 +104,6 @@ local function GetStableHWID()
     return rawId
 end
 
--- ล้างหน้าต่าง Key Gate เดิมหากรันซ้ำ
 local function GetGuiParent()
     if _gethui then
         local ok, hui = pcall(_gethui)
@@ -119,7 +126,7 @@ for _, container in ipairs({PlayerGui, CoreGui, GuiParent}) do
 end
 
 -- ==============================================================================
--- PALETTE & HELPER FUNCTIONS (สีฟอนต์คลีน คมชัด ไร้ขอบซ้อน)
+-- PALETTE & UI DESIGN
 -- ==============================================================================
 local Theme = {
     BgMain = Color3.fromRGB(13, 19, 16),
@@ -143,7 +150,6 @@ local Theme = {
     CloseHover = Color3.fromRGB(210, 50, 62)
 }
 
-local SmoothInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
 local FastInfo = TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 local function Tween(obj, info, props)
@@ -230,7 +236,7 @@ do
     end)
 end
 
--- Header Bar
+-- Header Bar (แสดงชื่อค่ายกลาง ไม่แสดงชื่อแมพ)
 local Header = Instance.new("Frame")
 Header.Parent = MainFrame
 Header.BackgroundColor3 = Theme.BgHeader
@@ -244,7 +250,6 @@ HeaderDivider.BorderSizePixel = 0
 HeaderDivider.Position = UDim2.new(0, 0, 1, -1)
 HeaderDivider.Size = UDim2.new(1, 0, 0, 1)
 
--- Logo
 local DefaultLogo = "rbxassetid://10723414902"
 local LogoUrl = "https://i.postimg.cc/BQHJQMyH/loko-kemm-ng-P-re-xng-por-Hub-(1).png"
 
@@ -278,7 +283,7 @@ TitleLbl.BackgroundTransparency = 1
 TitleLbl.Position = UDim2.new(0, 68, 0, 11)
 TitleLbl.Size = UDim2.new(1, -120, 0, 22)
 TitleLbl.Font = Enum.Font.GothamBold
-TitleLbl.Text = "ProScript Hub  |  River Hunter"
+TitleLbl.Text = "ProScript Hub  |  Key System"
 TitleLbl.TextColor3 = Theme.TextWhite
 TitleLbl.TextStrokeTransparency = 1
 TitleLbl.TextSize = 16
@@ -413,7 +418,7 @@ KeyBox.FocusLost:Connect(function()
 end)
 
 pcall(function()
-    if type(isfile) == "function" and type(readfile) == "function" and isfile(SAVE_KEY_FILE) then
+    if CURRENT_SCRIPT_ID and type(isfile) == "function" and type(readfile) == "function" and isfile(SAVE_KEY_FILE) then
         local savedKey = readfile(SAVE_KEY_FILE)
         if type(savedKey) == "string" and #savedKey > 0 then
             KeyBox.Text = savedKey
@@ -433,7 +438,7 @@ local StatusCorner = Instance.new("UICorner")
 StatusCorner.CornerRadius = UDim.new(0, 9)
 StatusCorner.Parent = StatusCard
 
-local StatusStroke = AddBorderStroke(StatusCard, Theme.BorderSubtle, 1.1, 0)
+AddBorderStroke(StatusCard, Theme.BorderSubtle, 1.1, 0)
 
 local StatusBar = Instance.new("Frame")
 StatusBar.Parent = StatusCard
@@ -490,7 +495,6 @@ VerifyBtn.MouseLeave:Connect(function()
     end
 end)
 
--- ปุ่มรับคีย์ฟรี (ฟอนต์ขาวคลีน ขอบปุ่มสีเขียว ไม่เรืองแสงซ้อนตัวอักษร)
 local GetKeyBtn = Instance.new("TextButton")
 GetKeyBtn.Parent = MainFrame
 GetKeyBtn.BackgroundColor3 = Theme.BgCard
@@ -552,8 +556,16 @@ DiscordBtn.MouseButton1Click:Connect(function()
 end)
 
 -- ==============================================================================
--- VERIFICATION & API LOGIC
+-- VERIFICATION & MULTI-MAP ROUTING LOGIC
 -- ==============================================================================
+if not CURRENT_SCRIPT_ID then
+    SetStatus("ยังไม่รองรับแมพนี้ (PlaceId: " .. tostring(game.PlaceId) .. ")", Theme.StatusError)
+    VerifyBtn.Active = false
+    VerifyBtn.BackgroundColor3 = Theme.BgCard
+    VerifyBtn.TextColor3 = Theme.TextMuted
+    VerifyBtn.Text = "ไม่รองรับแมพนี้"
+end
+
 local isChecking = false
 
 local ReasonMessages = {
@@ -562,7 +574,7 @@ local ReasonMessages = {
     expired = "คีย์หมดอายุแล้ว กดรับคีย์ใหม่",
     revoked = "คีย์นี้ถูกยกเลิก กรุณาติดต่อแอดมิน",
     hwid_mismatch = "คีย์นี้ผูกกับเครื่องอื่นอยู่ รีเซ็ตได้ที่หน้าเว็บ เมนู คีย์ของฉัน",
-    wrong_game = "คีย์นี้ใช้กับสคริปต์นี้ไม่ได้",
+    wrong_game = "คีย์นี้ใช้กับแมพนี้ไม่ได้",
     script_off = "สคริปต์ปิดปรับปรุงชั่วคราว"
 }
 
@@ -590,7 +602,6 @@ local function ClearSavedKey()
     end
 end
 
--- ปุ่มรับคีย์ฟรี -> คัดลอกลิงก์ https://proscripthub.vercel.app/scripts.html เท่านั้น
 GetKeyBtn.MouseButton1Click:Connect(function()
     if _setclipboard then
         pcall(function() _setclipboard(GET_KEY_URL) end)
@@ -600,7 +611,6 @@ GetKeyBtn.MouseButton1Click:Connect(function()
     end
 end)
 
--- ส่งคำขอ HTTP POST พร้อม Timeout 15 วินาที
 local function PostLoaderRequest(payloadJson)
     if not _request then
         return nil, "no_http"
@@ -644,9 +654,8 @@ local function PostLoaderRequest(payloadJson)
     return responseData, errState
 end
 
--- กดยืนยันคีย์
 VerifyBtn.MouseButton1Click:Connect(function()
-    if isChecking then return end
+    if isChecking or not CURRENT_SCRIPT_ID then return end
 
     local cleanKey = TrimString(KeyBox.Text)
     KeyBox.Text = cleanKey
@@ -668,7 +677,7 @@ VerifyBtn.MouseButton1Click:Connect(function()
         local payload = HttpService:JSONEncode({
             key = cleanKey,
             hwid = hwid,
-            game = SCRIPT_ID
+            game = CURRENT_SCRIPT_ID
         })
 
         local res, reqErr = PostLoaderRequest(payload)

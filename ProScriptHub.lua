@@ -22,7 +22,8 @@ local Camera = Workspace.CurrentCamera
 -- ==============================================================================
 local SUPPORTED_GAMES = {
     [92700843475315] = "ROlbXOSgY9XKlkZ0qQ6V", -- River Hunter
-    [120219252362013] = "vheecYDNuzIHHY6YbbDQ", -- แมพใหม่
+    [120219252362013] = "vheecYDNuzIHHY6YbbDQ", -- แมพที่ 2
+    [126509999114328] = "VnJSgX2DFTZicZbJDXur", -- 99 คืนในป่า
 }
 
 -- ==============================================================================

@@ -24,6 +24,13 @@ local SUPPORTED_GAMES = {
     [92700843475315] = "ROlbXOSgY9XKlkZ0qQ6V", -- River Hunter
     [120219252362013] = "vheecYDNuzIHHY6YbbDQ", -- แมพที่ 2
     [126509999114328] = "VnJSgX2DFTZicZbJDXur", -- 99 คืนในป่า
+    -- Blox Fruits (ครบทั้ง 3 โลก)
+    [2753915549] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 1
+    [85211729168715] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 1 (สำรอง)
+    [4442272183] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 2
+    [79091703265657] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 2 (สำรอง)
+    [7449423635] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3
+    [100117331123089] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3 (สำรอง)
 }
 
 -- ==============================================================================

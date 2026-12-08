@@ -31,6 +31,7 @@ local SUPPORTED_GAMES = {
     [79091703265657] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 2 (สำรอง)
     [7449423635] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3
     [100117331123089] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3 (สำรอง)
+    [88776416366388] = "CMsD1XvfQxUI16XzLp6p", -- แมพใหม่ (Forest / Ghosts)
 }
 
 -- ==============================================================================

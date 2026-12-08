@@ -23,7 +23,9 @@ local Camera = Workspace.CurrentCamera
 local SUPPORTED_GAMES = {
     [92700843475315] = "ROlbXOSgY9XKlkZ0qQ6V", -- River Hunter
     [120219252362013] = "vheecYDNuzIHHY6YbbDQ", -- แมพที่ 2
-    [126509999114328] = "VnJSgX2DFTZicZbJDXur", -- 99 คืนในป่า
+    -- 99 คืนในป่า (ล็อบบี้ + ในแมพ)
+    [79546208627805] = "VnJSgX2DFTZicZbJDXur", -- 99 คืนในป่า (ล็อบบี้)
+    [126509999114328] = "VnJSgX2DFTZicZbJDXur", -- 99 คืนในป่า (ในแมพ)
     -- Blox Fruits (ครบทั้ง 3 โลก)
     [2753915549] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 1
     [85211729168715] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 1 (สำรอง)
@@ -31,7 +33,9 @@ local SUPPORTED_GAMES = {
     [79091703265657] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 2 (สำรอง)
     [7449423635] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3
     [100117331123089] = "ityzqC4bsxRcHZitkrLJ", -- Blox Fruits โลก 3 (สำรอง)
-    [88776416366388] = "CMsD1XvfQxUI16XzLp6p", -- แมพใหม่ (Forest / Ghosts)
+    -- The Pran (ล็อบบี้ + ในแมพ)
+    [82610847982078] = "CMsD1XvfQxUI16XzLp6p", -- The Pran (ล็อบบี้)
+    [88776416366388] = "CMsD1XvfQxUI16XzLp6p", -- The Pran (ในแมพ)
 }
 
 -- ==============================================================================
